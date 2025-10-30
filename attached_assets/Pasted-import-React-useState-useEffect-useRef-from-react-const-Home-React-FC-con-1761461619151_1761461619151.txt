@@ -1,0 +1,84 @@
+import React, { useState, useEffect, useRef } from "react";
+
+const Home: React.FC = () => {
+  const [bubbles, setBubbles] = useState<{ id: number; x: number; y: number }[]>([]);
+  const bubbleId = useRef(0);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  // Automatic ambient bubbles
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setBubbles((prev) => {
+        if (prev.length >= 20) return prev;
+        bubbleId.current += 1;
+        return [...prev, { id: bubbleId.current, x: Math.random() * 100, y: Math.random() * 100 }];
+      });
+    }, 2000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  // Interactive bubbles follow mouse/touch
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement> | React.TouchEvent<HTMLDivElement>) => {
+    const x = "touches" in e ? e.touches[0].clientX / window.innerWidth : e.clientX / window.innerWidth;
+    const y = "touches" in e ? e.touches[0].clientY / window.innerHeight : e.clientY / window.innerHeight;
+    bubbleId.current += 1;
+    setBubbles((prev) => [...prev, { id: bubbleId.current, x: x * 100, y: y * 100 }].slice(-20));
+  };
+
+  // Remove bubbles after 5 seconds
+  useEffect(() => {
+    const timeout = setInterval(() => {
+      setBubbles((prev) => prev.filter((b, i) => i < prev.length));
+    }, 5000);
+    return () => clearInterval(timeout);
+  }, []);
+
+  return (
+    <div
+      className="relative w-full h-screen overflow-hidden"
+      onMouseMove={handleMouseMove}
+      onTouchMove={handleMouseMove}
+    >
+      {/* Fullscreen Video */}
+      <video
+        ref={videoRef}
+        className="absolute top-0 left-0 w-full h-full object-cover md:object-contain md:max-h-[80vh] transition-all duration-300"
+        autoPlay
+        muted
+        loop
+        playsInline
+      >
+        <source src="/path/to/video.mp4" type="video/mp4" />
+        <source src="/path/to/video.webm" type="video/webm" />
+      </video>
+
+      {/* Hybrid Bubbles */}
+      {bubbles.map((bubble) => (
+        <div
+          key={bubble.id}
+          className="absolute w-4 h-4 bg-white rounded-full opacity-60 animate-float pointer-events-none"
+          style={{
+            left: `${bubble.x}%`,
+            top: `${bubble.y}%`,
+            zIndex: 10,
+          }}
+        ></div>
+      ))}
+
+      {/* Continue Button */}
+      <button
+        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 px-6 py-3 bg-blue-600 text-white rounded-lg z-20"
+      >
+        Continue
+      </button>
+
+      {/* Example Chat Bubble Container */}
+      <div className="absolute bottom-20 right-8 z-30">
+        {/* Chat bubbles go here */}
+      </div>
+    </div>
+  );
+};
+
+export default Home;

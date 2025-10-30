@@ -1,0 +1,42 @@
+You are an expert full-stack auditor and security engineer reviewing the Magicbot landing page project (Next.js + Vercel stack with PayloadCMS/Supabase integration and Cloudflare DNS). 
+
+Your task is to:
+1. **Audit the entire Replit project** for scalability, performance, security, and reliability issues. 
+2. Identify **bugs, potential runtime errors, or poor coding patterns** (especially in API calls, video playback logic, and Web Speech API integration). 
+3. Recommend **production-grade fixes and enhancements** including:
+   - Optimizing Next.js build for CDN and edge caching.
+   - Improving environment variable handling for secrets.
+   - Preventing XSS, CSRF, and CORS misconfigurations.
+   - Ensuring speech recognition and synthesis fallback gracefully.
+   - Adding TypeScript types or runtime validation for API responses.
+   - Improving Lighthouse performance (Core Web Vitals).
+   - Making Elyassi’s video rendering and animations GPU-efficient.
+   - Checking memory leaks in animation loops or event listeners.
+   - Ensuring no hardcoded credentials or tokens are in the repo.
+4. Propose **scalability improvements**:
+   - Serverless API architecture recommendations.
+   - Database connection pooling (Supabase/Neon/Postgres).
+   - Cloudflare caching and Vercel Edge Middleware best practices.
+   - Load balancing or rate-limiting strategies if traffic increases.
+5. Produce a **prioritized list of fixes**, labeled as:
+   - 🛡️ Critical (security risk)
+   - ⚙️ Recommended (performance/scalability)
+   - ✨ Nice-to-have (UX or style improvements)
+
+Deliver your findings as:
+- A clear report in Markdown format with sections for each category.
+- Concrete code-level changes (file path + line context) if applicable.
+- Example configuration snippets for Vercel, Cloudflare, or PayloadCMS.
+
+Project Summary for context:
+- Name: Magicbot
+- Domain: www.magicbot.ae
+- Purpose: IT consultancy and e-commerce with interactive Elyassi character
+- Frontend: Next.js + Tailwind + Framer Motion
+- Backend/CMS: PayloadCMS (Elestio) + Supabase/Neon DB
+- Media: Transparent WebM hosted via CDN
+- Features: Multilingual (English/Arabic), voice recognition/speech synthesis, chat bubbles, WhatsApp integration
+- Hosting: Vercel (frontend), Cloudflare proxy for DNS + WAF
+- Goal: Production-ready, secure, auto-scalable deployment.
+
+Now perform the full code and config review and generate a detailed enhancement plan.

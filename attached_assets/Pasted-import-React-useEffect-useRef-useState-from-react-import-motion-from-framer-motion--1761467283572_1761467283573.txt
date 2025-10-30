@@ -1,0 +1,118 @@
+import React, { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
+
+interface Bubble {
+  id: number;
+  x: number;
+  y: number;
+  size: number;
+}
+
+const HomePage: React.FC = () => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [bubbles, setBubbles] = useState<Bubble[]>([]);
+  const [cursorBubble, setCursorBubble] = useState<{ x: number; y: number } | null>(null);
+
+  // Ambient bubbles auto-spawn
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setBubbles((prev) => {
+        if (prev.length >= 20) return prev; // max 20
+        const id = Date.now();
+        return [
+          ...prev,
+          {
+            id,
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            size: 10 + Math.random() * 20,
+          },
+        ];
+      });
+    }, 2000);
+    return () => clearInterval(interval);
+  }, []);
+
+  // Remove bubbles after 10s to prevent clutter
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setBubbles((prev) => prev.filter((b) => Date.now() - b.id < 10000));
+    }, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  // Track cursor for interactive bubble
+  const handleMouseMove = (e: React.MouseEvent) => {
+    setCursorBubble({ x: e.clientX, y: e.clientY });
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    const touch = e.touches[0];
+    setCursorBubble({ x: touch.clientX, y: touch.clientY });
+  };
+
+  return (
+    <div
+      className="relative w-screen h-screen overflow-hidden bg-black"
+      onMouseMove={handleMouseMove}
+      onTouchMove={handleTouchMove}
+    >
+      {/* Video Background */}
+      <video
+        ref={videoRef}
+        autoPlay
+        loop
+        muted
+        className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2
+                   max-w-full max-h-[80vh] md:max-h-[80vh] object-contain z-0"
+      >
+        <source src="/videos/elyassi.mp4" type="video/mp4" />
+        <source src="/videos/elyassi.webm" type="video/webm" />
+        Your browser does not support the video tag.
+      </video>
+
+      {/* Ambient Bubbles */}
+      {bubbles.map((b) => (
+        <motion.div
+          key={b.id}
+          className="absolute bg-white rounded-full opacity-50 z-10 pointer-events-none"
+          style={{
+            width: b.size,
+            height: b.size,
+            left: b.x,
+            top: b.y,
+          }}
+          animate={{ y: [b.y, b.y - 15] }}
+          transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
+        />
+      ))}
+
+      {/* Cursor Bubble */}
+      {cursorBubble && (
+        <motion.div
+          className="absolute bg-blue-400 rounded-full opacity-70 z-20 pointer-events-none"
+          style={{
+            width: 25,
+            height: 25,
+            left: cursorBubble.x - 12.5,
+            top: cursorBubble.y - 12.5,
+          }}
+          animate={{ scale: [1, 1.5, 1] }}
+          transition={{ repeat: Infinity, duration: 1.5 }}
+        />
+      )}
+
+      {/* Continue Button */}
+      <button
+        className="absolute bottom-5 left-1/2 transform -translate-x-1/2 z-30
+                   px-6 py-3 bg-blue-600 text-white rounded-lg shadow-lg
+                   hover:bg-blue-700 transition-all duration-300"
+        onClick={() => alert("Next scene!")}
+      >
+        Continue
+      </button>
+    </div>
+  );
+};
+
+export default HomePage;

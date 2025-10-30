@@ -1,0 +1,94 @@
+# Magicbot Landing Page Full Responsive Hybrid Enhancement
+
+# 1️⃣ Video Container (client/src/pages/home.tsx)
+# - Mobile: fullscreen
+# - Desktop: centered max-height 80vh
+# - Smooth transition on resize
+# - Ensure object-fit correct
+
+# Locate the main video div/container and replace with:
+
+<div className="absolute inset-0 w-full h-full md:flex md:items-center md:justify-center">
+  <video
+    className="w-full h-full object-cover md:max-h-[80vh] md:max-w-full md:object-contain transition-all duration-300"
+    autoPlay
+    muted
+    loop
+    playsInline
+  >
+    <source src="/path/to/video.mp4" type="video/mp4" />
+    <source src="/path/to/video.webm" type="video/webm" />
+  </video>
+</div>
+
+# 2️⃣ Continue Button
+# - Absolute at bottom
+# - Always visible on all devices
+# - Responsive bottom spacing
+
+<button
+  className="absolute bottom-5 md:bottom-10 left-1/2 transform -translate-x-1/2 z-30 px-6 py-3 bg-indigo-600 text-white rounded-lg shadow-lg hover:bg-indigo-700 transition-all"
+>
+  Continue
+</button>
+
+# 3️⃣ Bubbles
+# Ambient (background) + interactive (mouse/touch)
+# - Ambient: z-10, auto spawn, max 20, subtle float
+# - Interactive: z-20, follows cursor/touch
+
+# Replace existing bubble logic with hybrid:
+
+import { useEffect } from "react";
+
+function useBubbles() {
+  useEffect(() => {
+    // Ambient bubbles
+    const ambientBubbles = [];
+    for (let i = 0; i < 20; i++) {
+      const bubble = document.createElement("div");
+      bubble.className = "absolute rounded-full bg-white/30 z-10 w-4 h-4 animate-float";
+      bubble.style.top = `${Math.random() * 100}%`;
+      bubble.style.left = `${Math.random() * 100}%`;
+      document.body.appendChild(bubble);
+      ambientBubbles.push(bubble);
+    }
+
+    // Interactive bubble follow mouse
+    const moveBubble = (e) => {
+      const interactive = document.querySelector("#interactive-bubble");
+      if (interactive) {
+        interactive.style.left = `${e.clientX}px`;
+        interactive.style.top = `${e.clientY}px`;
+      }
+    };
+    window.addEventListener("mousemove", moveBubble);
+
+    return () => {
+      ambientBubbles.forEach((b) => b.remove());
+      window.removeEventListener("mousemove", moveBubble);
+    };
+  }, []);
+}
+
+export default useBubbles;
+
+# 4️⃣ Floating Animation CSS (client/src/index.css or Tailwind config)
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); } /* subtle float */
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+# 5️⃣ Test & Hot Reload
+# - Verify mobile (<768px): video fullscreen, continue button reachable
+# - Desktop (>=768px): video centered, max-height 80vh
+# - Ambient bubbles moving subtly in background
+# - Interactive bubbles follow cursor
+# - Smooth transitions when resizing
+# - All buttons accessible and z-index correct
+
+# ✅ End of Hybrid Enhancement Prompt

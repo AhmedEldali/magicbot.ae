@@ -1,0 +1,80 @@
+import { useState, useEffect } from "react";
+
+export default function MagicLanding() {
+  const [bubbles, setBubbles] = useState([]);
+  const [windowSize, setWindowSize] = useState({ width: 0, height: 0 });
+
+  useEffect(() => {
+    const handleResize = () =>
+      setWindowSize({ width: window.innerWidth, height: window.innerHeight });
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const handleMove = (e) => {
+    const xRaw = e.touches ? e.touches[0].clientX : e.clientX;
+    const yRaw = e.touches ? e.touches[0].clientY : e.clientY;
+
+    const x = Math.min(Math.max(30, xRaw), windowSize.width - 30);
+    const y = Math.min(Math.max(30, yRaw), windowSize.height - 30);
+
+    const newBubble = { id: Date.now(), x, y, text: "✨ Magicbot ✨" };
+    setBubbles((prev) => [...prev.slice(-3), newBubble]);
+
+    setTimeout(
+      () => setBubbles((prev) => prev.filter((b) => b.id !== newBubble.id)),
+      3000
+    );
+
+    const audio = new Audio("/sounds/sparkle.mp3");
+    audio.volume = 0.2;
+    audio.play().catch(() => {});
+  };
+
+  return (
+    <div
+      onMouseMove={handleMove}
+      onTouchMove={handleMove}
+      className="relative w-screen h-screen overflow-hidden"
+    >
+      {/* Video */}
+      <video
+        src="/videos/elyassi.mp4"
+        autoPlay
+        loop
+        muted
+        playsInline
+        className="absolute top-0 left-0 w-screen h-screen object-cover transition-all duration-300"
+      />
+
+      {/* Floating Bubbles */}
+      {bubbles.map((b) => (
+        <div
+          key={b.id}
+          className="absolute text-white bg-white/10 backdrop-blur-sm px-3 py-1 rounded-full animate-fade select-none pointer-events-none z-20"
+          style={{ left: b.x, top: b.y, transform: "translate(-50%, -50%)" }}
+        >
+          {b.text}
+        </div>
+      ))}
+
+      {/* Continue Button */}
+      <div
+        className="absolute bottom-5 left-1/2 transform -translate-x-1/2 z-30 pb-safe"
+        style={{ maxWidth: "90%" }}
+      >
+        <button
+          onClick={() => {
+            const audio = new Audio("/sounds/sparkle.mp3");
+            audio.volume = 0.3;
+            audio.play().catch(() => {});
+          }}
+          className="bg-gradient-to-r from-purple-500 to-indigo-600 text-white font-bold px-6 py-3 rounded-full shadow-lg hover:scale-105 transition w-full max-w-xs mx-auto"
+        >
+          Continue
+        </button>
+      </div>
+    </div>
+  );
+}

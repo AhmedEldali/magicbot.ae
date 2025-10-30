@@ -1,0 +1,82 @@
+Optimize Magicbot Landing Page: Fullscreen Responsive Video, Accessible Continue Button, and Layered Bubbles
+
+1️⃣ Video Container Update
+- Make video fully responsive on all devices
+- Mobile (<768px): fullscreen using object-cover
+- Desktop (≥768px): centered, maintain aspect ratio, max-height 80vh, object-contain
+- Add smooth transitions on resize
+File: client/src/pages/home.tsx
+Code:
+<div className="absolute inset-0 flex items-center justify-center">
+  <video
+    className="w-full h-full object-cover md:object-contain md:max-h-[80vh] transition-all duration-300"
+    autoPlay
+    muted
+    loop
+    playsInline
+  >
+    <source src="/video.mp4" type="video/mp4" />
+    <source src="/video.webm" type="video/webm" />
+  </video>
+</div>
+
+2️⃣ Continue Button
+- Always visible on mobile and desktop
+- Position: absolute bottom with safe-area-inset-bottom for mobile devices
+- z-index above bubbles
+Code:
+<button className="absolute bottom-8 left-1/2 transform -translate-x-1/2 px-6 py-3 bg-blue-600 text-white rounded-lg z-30">
+  Continue
+</button>
+
+3️⃣ Bubbles Layering
+- Separate ambient background bubbles and interactive mouse bubbles
+- Background bubbles: z-10
+- Mouse bubbles: z-20, pointer-events-none
+- Floating animation applied
+Code:
+{bubbles.map((bubble) => (
+  <div
+    key={bubble.id}
+    className="absolute w-4 h-4 bg-white rounded-full opacity-60 animate-float pointer-events-none"
+    style={{ left: `${bubble.x}%`, top: `${bubble.y}%`, zIndex: 20 }}
+  />
+))}
+
+4️⃣ Tailwind Animations
+- Floating keyframes for bubbles
+File: tailwind.config.js
+Code:
+theme: {
+  extend: {
+    keyframes: {
+      float: {
+        '0%': { transform: 'translateY(0)', opacity: 0.6 },
+        '50%': { transform: 'translateY(-15px)', opacity: 0.8 },
+        '100%': { transform: 'translateY(0)', opacity: 0.6 },
+      },
+    },
+    animation: {
+      float: 'float 5s ease-in-out infinite',
+    },
+  },
+}
+
+5️⃣ Interactive Bubbles
+- Track mouse/touch movement for user engagement
+- Ensure pointer-events-none on background bubbles to not block clicks
+- Limit to max 20 bubbles on screen
+- Spawn new bubbles every 2 seconds for ambient effect
+
+6️⃣ Responsive Testing
+- Mobile: video fills screen, Continue button accessible, touch bubbles
+- Desktop: video centered, max-height 80vh, bubbles floating, buttons clickable
+- Smooth resize transitions
+
+7️⃣ Final Check
+- Test multi-format video: MP4 and WebM
+- Verify Continue button visible on all devices
+- Confirm bubble layers and animations working
+- Hot reload on Replit, ensure no console errors
+
+📌 Apply all changes **in one Replit run** to client/src/pages/home.tsx and tailwind.config.js

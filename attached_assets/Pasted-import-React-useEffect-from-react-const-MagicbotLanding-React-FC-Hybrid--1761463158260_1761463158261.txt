@@ -1,0 +1,62 @@
+import React, { useEffect } from "react";
+
+const MagicbotLanding: React.FC = () => {
+  // Hybrid Bubbles
+  useEffect(() => {
+    const ambientBubbles: HTMLDivElement[] = [];
+    for (let i = 0; i < 20; i++) {
+      const bubble = document.createElement("div");
+      bubble.className =
+        "absolute rounded-full bg-white/30 z-10 w-4 h-4 animate-float pointer-events-none";
+      bubble.style.top = `${Math.random() * 100}%`;
+      bubble.style.left = `${Math.random() * 100}%`;
+      document.body.appendChild(bubble);
+      ambientBubbles.push(bubble);
+    }
+
+    const interactive = document.createElement("div");
+    interactive.id = "interactive-bubble";
+    interactive.className =
+      "absolute rounded-full bg-white/50 z-20 w-6 h-6 pointer-events-none animate-float";
+    document.body.appendChild(interactive);
+
+    const moveBubble = (e: MouseEvent) => {
+      interactive.style.left = `${e.clientX}px`;
+      interactive.style.top = `${e.clientY}px`;
+    };
+    window.addEventListener("mousemove", moveBubble);
+
+    return () => {
+      ambientBubbles.forEach((b) => b.remove());
+      interactive.remove();
+      window.removeEventListener("mousemove", moveBubble);
+    };
+  }, []);
+
+  return (
+    <div className="relative w-full h-screen overflow-hidden">
+      {/* Video Background */}
+      <div className="absolute inset-0 w-full h-full flex items-center justify-center">
+        <video
+          className="w-full h-full max-w-[1920px] max-h-[1080px] object-cover transition-all duration-300"
+          autoPlay
+          muted
+          loop
+          playsInline
+        >
+          <source src="/path/to/video.mp4" type="video/mp4" />
+          <source src="/path/to/video.webm" type="video/webm" />
+        </video>
+      </div>
+
+      {/* Continue Button */}
+      <button
+        className="fixed bottom-4 md:bottom-10 left-1/2 transform -translate-x-1/2 z-40 px-6 py-3 bg-indigo-600 text-white rounded-lg shadow-lg hover:bg-indigo-700 transition-all"
+      >
+        Continue
+      </button>
+    </div>
+  );
+};
+
+export default MagicbotLanding;

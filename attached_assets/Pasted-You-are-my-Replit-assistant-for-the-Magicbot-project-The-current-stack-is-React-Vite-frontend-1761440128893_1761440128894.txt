@@ -1,0 +1,56 @@
+You are my Replit assistant for the Magicbot project.  
+The current stack is React + Vite (frontend) and Express + PostgreSQL (backend).  
+Your task is to perform a complete **security, scalability, and reliability enhancement** on the entire project.
+
+✅ GOALS:
+1. Secure the backend API with modern middleware and headers.
+2. Improve scalability and reduce bugs or errors.
+3. Optimize environment handling and connection pooling.
+4. Prepare the project for production deployment.
+5. Keep all existing functionality working — do not break voice, video, or multilingual features.
+
+🔒 SECURITY REQUIREMENTS:
+- Add `helmet`, `express-rate-limit`, `compression`, and `cors` with strict origin rules.
+- Secure all environment variables using Replit secrets (no hardcoded credentials).
+- Add a basic Content Security Policy (CSP).
+- Add `/healthz` endpoint for uptime checks.
+- Protect against SQL injection and excessive request payloads.
+- Move all static/video assets to use a variable like `VITE_VIDEO_URL` so videos can be hosted on a CDN later.
+
+⚙️ PERFORMANCE & SCALABILITY:
+- Enable compression and caching for static assets.
+- Use a `pg.Pool` connection for PostgreSQL instead of single client connections.
+- Add proper error handling for all routes (try/catch + 500 handler).
+- Optimize API response times.
+- Keep memory usage efficient and prevent leaks.
+
+🧠 RELIABILITY:
+- Add fallback for Web Speech API (browser check before use).
+- Add error logging to console and structured logs for backend.
+- Add `/healthz` and `/metrics` endpoints (basic).
+- Optimize event listeners for video/speech to prevent memory leaks.
+
+💡 DEVOPS:
+- Add a GitHub Actions config for lint/build/test.
+- Ensure the project builds cleanly on CI.
+- Add Sentry placeholders for later monitoring.
+
+📦 OUTPUT EXPECTED:
+1. Updated `backend/server.js` with all recommended security & scaling features.
+2. Updated `package.json` with required dependencies (`helmet`, `compression`, `express-rate-limit`, `cors`, `dotenv`, `pg`).
+3. Frontend `.env` example file with `VITE_VIDEO_URL` and `VITE_API_URL`.
+4. Commented explanations in code for future developers.
+5. Clean, working build with no errors or warnings.
+
+🧰 REMINDERS:
+- Keep Elyassi character video fullscreen and animated as before.
+- Maintain bilingual (English + Arabic) support.
+- Don’t remove voice features — just make them more robust.
+- Keep WhatsApp integration using +971503180618.
+
+When done, show me:
+- ✅ Summary of what was fixed or improved
+- ⚠️ Any remaining manual steps (e.g., move videos to CDN)
+- 📁 Files changed and their paths
+
+Start now.

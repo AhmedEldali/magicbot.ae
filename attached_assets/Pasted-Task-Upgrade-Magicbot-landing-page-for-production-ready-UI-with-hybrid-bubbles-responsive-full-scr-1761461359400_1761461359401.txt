@@ -1,0 +1,58 @@
+Task: Upgrade Magicbot landing page for production-ready UI with hybrid bubbles, responsive full-screen video, and accessible controls.
+
+Requirements:
+1. Video Background:
+   - Fullscreen on both PC and mobile devices.
+   - On desktop: video fills the width and height, maintaining aspect ratio.
+   - On mobile: video scales without clipping critical buttons (like Continue).
+   - Smooth resizing on window resize events.
+
+2. Hybrid Bubble System:
+   - Automatic ambient bubbles:
+       - Spawn every 2 seconds at random positions.
+       - Maximum 20 bubbles at any time.
+       - Fade out smoothly after floating.
+   - Interactive bubbles:
+       - Follow mouse or touch position.
+       - Layered above video but below UI buttons.
+       - Limit max interactive bubbles to avoid clutter.
+
+3. UI Accessibility:
+   - Continue button always visible on mobile and PC.
+   - Ensure chat bubbles or other interactive elements do not block video or buttons.
+   - Proper z-indexing:
+       - Video: base layer
+       - Automatic bubbles: mid layer
+       - Interactive bubbles: above ambient but below buttons
+       - Buttons/controls: top layer
+
+4. Responsive Layout:
+   - Mobile-first CSS
+   - Desktop breakpoints:
+       - Video max-height: 80vh
+       - Video centered horizontally and vertically
+   - Smooth transitions between breakpoints (CSS transitions, 300ms)
+
+5. Performance & Reliability:
+   - Throttle bubble creation for performance.
+   - Clean up bubbles when leaving viewport or after animation end.
+   - Ensure chat panel and other interactive elements function correctly.
+
+6. Code Implementation:
+   - Edit `client/src/pages/home.tsx` (React + Tailwind)
+   - Update `video` container and class names for responsive design.
+   - Implement hybrid bubble system (React state + useEffect).
+   - Adjust z-indexes and positioning for all elements.
+   - Test on multiple screen sizes (mobile and desktop).
+
+7. Testing:
+   - Open page on mobile device: video fullscreen, Continue button accessible, bubbles animate correctly.
+   - Open page on desktop: video fills screen, hybrid bubbles animate, buttons visible, interactive elements clickable.
+   - Resize browser window: smooth transitions without clipping buttons or video.
+   - Chat panel fully functional and doesn’t block video.
+
+8. Final Output:
+   - Fully responsive, production-ready landing page.
+   - Hybrid bubbles (ambient + interactive) layered properly.
+   - Buttons and chat accessible at all screen sizes.
+   - Smooth animations and optimized performance.

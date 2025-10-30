@@ -1,0 +1,103 @@
+import React, { useEffect, useState, useRef } from "react";
+import { motion } from "framer-motion";
+
+const HomePage = () => {
+  const [isMobile, setIsMobile] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  // Ambient bubble spawning
+  const [bubbles, setBubbles] = useState<{ id: number; x: number; y: number }[]>([]);
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setBubbles((prev) => {
+        if (prev.length >= 20) return prev;
+        const newBubble = {
+          id: Date.now(),
+          x: Math.random() * window.innerWidth * 0.9,
+          y: Math.random() * window.innerHeight * 0.9,
+        };
+        return [...prev, newBubble];
+      });
+    }, 2000);
+    return () => clearInterval(interval);
+  }, []);
+
+  // Handle interactive bubble position (follow mouse)
+  const [cursorPos, setCursorPos] = useState({ x: -50, y: -50 });
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      setCursorPos({ x: e.clientX, y: e.clientY });
+    };
+    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("touchmove", (e: TouchEvent) => {
+      if (e.touches[0]) setCursorPos({ x: e.touches[0].clientX, y: e.touches[0].clientY });
+    });
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("touchmove", () => {});
+    };
+  }, []);
+
+  return (
+    <div className="relative w-screen h-screen overflow-hidden">
+      {/* Fullscreen Video */}
+      <video
+        ref={videoRef}
+        autoPlay
+        loop
+        muted
+        className="absolute top-0 left-0 w-full h-full object-cover z-0"
+      >
+        <source src="/path-to-video.mp4" type="video/mp4" />
+        <source src="/path-to-video.webm" type="video/webm" />
+      </video>
+
+      {/* Ambient Bubbles */}
+      {bubbles.map((bubble) => (
+        <motion.div
+          key={bubble.id}
+          initial={{ opacity: 0, scale: 0 }}
+          animate={{ opacity: 0.6, scale: 1 }}
+          exit={{ opacity: 0, scale: 0 }}
+          className="absolute bg-white rounded-full z-10 pointer-events-none"
+          style={{
+            width: 20 + Math.random() * 15,
+            height: 20 + Math.random() * 15,
+            top: bubble.y,
+            left: bubble.x,
+          }}
+        />
+      ))}
+
+      {/* Interactive Bubble */}
+      <motion.div
+        className="absolute bg-gradient-to-r from-purple-400 to-blue-400 text-white font-bold px-3 py-1 rounded-full z-20 pointer-events-none select-none"
+        style={{
+          top: cursorPos.y - 20,
+          left: cursorPos.x - 40,
+        }}
+        animate={{ scale: [1, 1.2, 1], opacity: [0.8, 1, 0.8] }}
+        transition={{ repeat: Infinity, duration: 2 }}
+      >
+        {isMobile ? "✨ ماجيك بوت ✨" : "✨ Magicbot ✨"}
+      </motion.div>
+
+      {/* Continue Button */}
+      <button
+        className="absolute bottom-5 left-1/2 transform -translate-x-1/2 bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-6 rounded z-30"
+        onClick={() => alert("Continue clicked")}
+      >
+        Continue
+      </button>
+    </div>
+  );
+};
+
+export default HomePage;

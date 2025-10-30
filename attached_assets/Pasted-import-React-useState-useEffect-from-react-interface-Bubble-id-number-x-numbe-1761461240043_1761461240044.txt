@@ -1,0 +1,78 @@
+import React, { useState, useEffect } from "react";
+
+interface Bubble {
+  id: number;
+  x: number;
+  y: number;
+  text: string;
+}
+
+const HomePage: React.FC = () => {
+  const [bubbles, setBubbles] = useState<Bubble[]>([]);
+  const [isChatOpen, setIsChatOpen] = useState(false);
+
+  // Generate random bubbles every 2 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setBubbles((prev) => [
+        ...prev,
+        {
+          id: prev.length,
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight * 0.8,
+          text: "✨",
+        },
+      ]);
+      // Keep max 20 bubbles
+      if (bubbles.length > 20) setBubbles((prev) => prev.slice(-20));
+    }, 2000);
+    return () => clearInterval(interval);
+  }, [bubbles.length]);
+
+  return (
+    <div className="relative w-screen h-screen overflow-hidden bg-black">
+      {/* Background Video */}
+      <video
+        src="/videos/elyassi.mp4"
+        autoPlay
+        loop
+        muted
+        playsInline
+        className="absolute top-0 left-0 w-full h-full object-cover md:object-cover 2xl:object-contain transition-all duration-300"
+      />
+
+      {/* Continue Button */}
+      <div className="absolute bottom-5 left-1/2 transform -translate-x-1/2 z-30 pb-safe">
+        <button className="bg-gradient-to-r from-purple-500 to-indigo-600 text-white font-bold px-6 py-3 rounded-full shadow-lg hover:scale-105 transition w-full max-w-xs mx-auto">
+          Continue
+        </button>
+      </div>
+
+      {/* Floating Bubbles */}
+      {bubbles.map((b) => (
+        <div
+          key={b.id}
+          className="absolute text-white bg-white/10 backdrop-blur-sm px-3 py-1 rounded-full animate-fade select-none pointer-events-none z-20"
+          style={{ left: b.x, top: b.y, transform: "translate(-50%, -50%)" }}
+        >
+          {b.text}
+        </div>
+      ))}
+
+      {/* Chat Panel */}
+      {isChatOpen && (
+        <div className="absolute bottom-20 right-5 w-80 h-96 bg-white rounded-lg shadow-lg z-40">
+          <button
+            className="absolute top-2 right-2 text-black font-bold"
+            onClick={() => setIsChatOpen(false)}
+          >
+            X
+          </button>
+          <div className="p-4">Chat content here</div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default HomePage;
