@@ -1,0 +1,18 @@
+config:
+  runTime: 'NodeJs'
+  version: '18'
+  framework: 'React'
+  buildCommand: 'npm run build'
+  buildDir: 'build'
+  runCommand: 'npx serve -s build -l 3000'
+  installCommand: 'npm ci'
+  environments:
+    - key: 'NODE_ENV'
+      value: 'production'
+ports:
+  - protocol: 'HTTPS'
+    targetProtocol: 'HTTP'
+    listeningPort: '443'
+    targetPort: '3000'
+    public: true
+    path: '/'
